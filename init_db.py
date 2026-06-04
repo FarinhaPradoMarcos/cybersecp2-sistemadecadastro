@@ -5,7 +5,6 @@ def init_db():
     conn = sqlite3.connect('database.db')
     cursor = conn.cursor()
     
-    # Criação da tabela de usuários com níveis de acesso
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -15,7 +14,6 @@ def init_db():
         )
     ''')
     
-    # Garante a existência do Administrador padrão inicial
     cursor.execute('SELECT COUNT(*) FROM users WHERE role = "admin"')
     if cursor.fetchone()[0] == 0:
         admin_hash = generate_password_hash('Admin123!')
